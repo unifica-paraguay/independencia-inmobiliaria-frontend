@@ -1,0 +1,100 @@
+---
+const teamMembers = [
+  {
+    name: "Laura Gómez",
+    role: "Agente de Bienes Raíces",
+    description:
+      "Con más de 10 años de experiencia, Laura es experta en ayudar a las familias a encontrar el hogar ideal. Su compromiso y cercanía la hacen destacar en cada operación.",
+    image:
+      "https://flowbite.s3.amazonaws.com/blocks/marketing-ui/avatars/sofia-mcguire.png",
+  },
+  {
+    name: "Marcos Ferreira",
+    role: "Gerente de Ventas",
+    description:
+      "Líder estratégico con una visión comercial clara. Marcos coordina al equipo de ventas y garantiza un servicio personalizado a cada cliente.",
+    image:
+      "https://flowbite.s3.amazonaws.com/blocks/marketing-ui/avatars/jese-leos.png",
+  },
+  {
+    name: "Camila Ayala",
+    role: "Asesora Legal Inmobiliaria",
+    description:
+      "Camila brinda respaldo legal en cada paso de las operaciones, asegurando transacciones seguras y transparentes para compradores y vendedores.",
+    image:
+      "https://flowbite.s3.amazonaws.com/blocks/marketing-ui/avatars/bonnie-green.png",
+  },
+  {
+    name: "Diego Benítez",
+    role: "Fotógrafo y Especialista en Visuales",
+    description:
+      "Encargado de capturar la esencia de cada propiedad. Diego combina técnica y creatividad para generar contenido visual de alto impacto.",
+    image:
+      "https://flowbite.s3.amazonaws.com/blocks/marketing-ui/avatars/jese-leos.png",
+  },
+  {
+    name: "Natalia Ruiz",
+    role: "Coordinadora de Marketing",
+    description:
+      "Natalia diseña estrategias digitales que posicionan nuestras propiedades donde más importan: frente a los ojos de los compradores ideales.",
+    image:
+      "https://flowbite.s3.amazonaws.com/blocks/marketing-ui/avatars/bonnie-green.png",
+  },
+  {
+    name: "Tomás Duarte",
+    role: "Especialista en Atención al Cliente",
+    description:
+      "Tomás es el primer contacto de nuestros clientes. Su amabilidad y eficiencia hacen que cada experiencia con nuestra inmobiliaria sea fluida y agradable.",
+    image:
+      "https://flowbite.s3.amazonaws.com/blocks/marketing-ui/avatars/jese-leos.png",
+  },
+];
+---
+
+<section id="teams" class="relative bg-secondary">
+  <div class="py-8 px-4 mx-auto max-w-screen-xl text-center lg:py-16 lg:px-6">
+    <div class="mx-auto mb-8 max-w-screen-sm lg:mb-16">
+      <h2
+        class="mb-4 text-3xl lg:text-5xl tracking-tight font-extrabold text-primary"
+        data-aos="fade-in"
+        data-aos-delay="100"
+      >
+        Nuestro equipo
+      </h2>
+      <p
+        class="font-light text-primary text-lg lg:text-2xl"
+        data-aos="fade-in"
+        data-aos-delay="100"
+      >
+        Combinamos experiencia, confianza y dedicación para ofrecerte el mejor
+        servicio inmobiliario.
+      </p>
+    </div>
+    <div
+      class="grid grid-cols-1 md:grid-cols-2 group gap-8"
+      data-aos="fade-in"
+      data-aos-delay="100"
+    >
+      {
+        teamMembers.map(({ image, name, role, description }) => (
+          <div class="relative text-center text-gray-500 transition-all duration-300 hover:scale-110 transform ease-in group-hover:blur-xs hover:!blur-none  flex flex-col lg:flex-row items-center justify-center gap-4">
+            <div>
+              <img
+                class="mx-auto mb-4 rounded-lg group-hover:border-2  border-primary w-full lg:w-56 h-56 "
+                src={image}
+                alt={name}
+              />
+            </div>
+            <div class="max-w-xs h-full">
+              <p class="text-left text-sm lg:text-lg">{description}</p>
+              <h3 class="text-lg lg:text-2xl font-bold tracking-tight text-primary text-left">
+                {name}
+              </h3>
+              <p class="text-xs lg:text-sm  text-left">{role}</p>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

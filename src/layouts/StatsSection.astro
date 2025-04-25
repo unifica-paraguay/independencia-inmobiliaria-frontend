@@ -1,0 +1,129 @@
+<section class="bg-secondary py-16" id="stats">
+  <div
+    class="grid grid-cols-1 md:grid-cols-2 px-5 gap-8 lg:px-28 p-5"
+    id="myElement"
+  >
+    <div class="max-w-6xl mx-auto">
+      <div
+        class="grid grid-cols-2 lg:grid-cols-3 gap-16 text-center text-primary"
+      >
+        <div>
+          <h3
+            class="stat-number text-2xl lg:text-4xl font-bold text-primary"
+            data-target="300"
+          >
+            19
+          </h3>
+          <h5 class="mt-2 text-md lg:text-lg text-center text-primary">
+            Proyectos terminados
+          </h5>
+        </div>
+        <div>
+          <h3
+            class="stat-number text-2xl lg:text-4xl font-bold text-primary"
+            data-target="0"
+          >
+            0
+          </h3>
+          <h5 class="mt-2 text-md lg:text-lg text-center text-primary">
+            En ejecucion
+          </h5>
+        </div>
+        <div>
+          <h3
+            class="stat-number text-2xl lg:text-4xl font-bold text-primary"
+            data-target="8"
+          >
+            0
+          </h3>
+          <h5 class="mt-2 text-md lg:text-lg text-center text-primary">
+            En proyecto
+          </h5>
+        </div>
+        <div data-aos="fade-in" data-aos-delay="100">
+          <h3
+            class="flex space-x-2 text-2xl lg:text-4xl font-bold text-primary"
+          >
+            <span>+</span><span class="stat-number" data-target="3000">0</span
+            ><span class="text-[20px] lg:text-[30px]">m<sup>2</sup></span>
+          </h3>
+          <h5 class="mt-2 text-md lg:text-lg text-center text-primary">
+            Construido
+          </h5>
+        </div>
+        <div data-aos="fade-in" data-aos-delay="100">
+          <h3
+            class="flex space-x-2 text-2xl lg:text-4xl font-bold text-primary"
+          >
+            <span>+</span><span class="stat-number" data-target="4500">0</span
+            ><span class="text-[20px] lg:text-[30px]">m<sup>2</sup></span>
+          </h3>
+          <h5 class="mt-2 text-md lg:text-lg text-center text-primary">
+            Proyectados
+          </h5>
+        </div>
+        <div data-aos="fade-in" data-aos-delay="100">
+          <h3
+            class="stat-number text-2xl lg:text-4xl font-bold text-primary"
+            data-target="7"
+          >
+            0
+          </h3>
+          <h5 class="mt-2 text-md lg:text-lg text-center text-primary">
+            De Trayectoria
+          </h5>
+        </div>
+      </div>
+    </div>
+    <div
+      class="max-w-6xl mx-auto flex flex-col gap-5 items-center justify-center order-first lg:order-last"
+    >
+      <h1 class="text-primary font-extrabold text-3xl lg:text-5xl text-center">
+        Tu futuro hogar, diseñado y construido para vos
+      </h1>
+      <p
+        class="text-lg lg:text-2xl text-center text-primary"
+        data-aos="fade-in"
+        data-aos-delay="100"
+      >
+        Expertos en lo que hacemos, comprometidos contigo.
+      </p>
+    </div>
+  </div>
+
+  <script is:inline>
+    document.addEventListener("DOMContentLoaded", () => {
+      const counters = document.querySelectorAll(".stat-number");
+      const options = { threshold: 0.5 };
+      const duration = 2000; // en ms
+
+      const startCounting = (entry) => {
+        const el = entry.target;
+        const target = +el.getAttribute("data-target");
+        const startTime = performance.now();
+
+        const updateCount = (now) => {
+          const elapsed = now - startTime;
+          const progress = Math.min(elapsed / duration, 1);
+          const current = Math.floor(progress * target);
+          el.textContent = current.toLocaleString();
+
+          if (progress < 1) requestAnimationFrame(updateCount);
+        };
+
+        requestAnimationFrame(updateCount);
+        observer.unobserve(el);
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            startCounting(entry);
+          }
+        });
+      }, options);
+
+      counters.forEach((counter) => observer.observe(counter));
+    });
+  </script>
+</section>

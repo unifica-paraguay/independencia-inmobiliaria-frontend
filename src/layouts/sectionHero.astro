@@ -1,0 +1,106 @@
+---
+const heroItems = [
+  {
+    src: "/img/Imativa_Casa_Carrasco_0013.webp",
+    title: "Casa Carrasco",
+    buttonText: "Ver más",
+  },
+  {
+    src: "/img/casa_2.webp",
+    title: "Proyecto X",
+    buttonText: "Explorar",
+  },
+  {
+    src: "/img/casa_3.jpg",
+    title: "Proyecto Y",
+    buttonText: "Detalles",
+  },
+  {
+    src: "/img/Diseno-de-casas-sencillas.webp",
+    title: "Proyecto Y",
+    buttonText: "Detalles",
+  },
+  {
+    src: "/img/Imativa_Casa_Carrasco_0013.webp",
+    title: "Proyecto Y",
+    buttonText: "Detalles",
+  },
+  {
+    src: "/img/Imativa_Casa_Carrasco_0013.webp",
+    title: "Proyecto Y",
+    buttonText: "Detalles",
+  },
+];
+---
+
+<section
+  class="w-full max-w-screen mx-auto flex flex-col md:flex-row h-auto md:h-[750px] overflow-hidden"
+  id="hero-section"
+>
+  {
+    heroItems.map((item, index) => (
+      <div
+        class="hero-item w-full md:w-0 md:flex-grow h-[200px] md:h-auto relative overflow-hidden opacity-100 md:opacity-80 transition-all duration-500 ease-in-out md:hover:w-[600px] md:hover:opacity-100 md:hover:contrast-[1.2] group"
+        data-index={index}
+      >
+        <img
+          src={item.src}
+          alt={item.title}
+          class="hero-img absolute inset-0 w-full h-full object-cover z-0 scale-100 md:group-hover:scale-120 transition-transform duration-700 ease-out"
+        />
+        <div class="relative z-10 flex flex-col justify-center items-center h-full p-4 bg-black/40 text-white gap-3">
+          <h2 class="text-3xl font-extrabold">{item.title}</h2>
+          <h2 class="text-5xl font-extrabold text-outline">0{index + 1}</h2>
+
+          <button class="mt-2 px-4 py-1 cursor-pointer hover:text-black hover:bg-gray-200 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity border-1 text-white border-white rounded-none duration-500">
+            {item.buttonText}
+          </button>
+        </div>
+      </div>
+    ))
+  }
+</section>
+
+<style>
+  .text-outline {
+    -webkit-text-stroke: 1px white;
+    color: transparent;
+  }
+
+  @media (max-width: 767px) {
+    .hero-item {
+      transition: height 0.5s ease-in-out;
+    }
+
+    .hero-item.active {
+      height: 320px;
+      filter: brightness(1.1) contrast(1.1);
+    }
+
+    .hero-item.active .hero-img {
+      transform: scale(1.1);
+    }
+
+    .hero-item.active button {
+      opacity: 1 !important;
+    }
+  }
+</style>
+
+<script is:inline>
+  // Solo corre en el navegador
+  if (typeof window !== "undefined") {
+    document.addEventListener("DOMContentLoaded", () => {
+      const heroItems = document.querySelectorAll(".hero-item");
+
+      heroItems.forEach((item) => {
+        item.addEventListener("click", () => {
+          if (window.innerWidth >= 768) return; // Ignorar en desktop
+
+          heroItems.forEach((el) => el.classList.remove("active")); // Quitar activo a todos
+          item.classList.add("active"); // Activar el tocado
+        });
+      });
+    });
+  }
+</script>
