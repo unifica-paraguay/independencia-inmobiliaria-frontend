@@ -1,0 +1,67 @@
+---
+import Layout from "../layouts/Layout.astro";
+import MissionVision from "../layouts/MissionVision.astro";
+import Testimonials from "../layouts/Testimonials.astro";
+import {
+  mision_vision_about,
+  mision_vision_home,
+  values,
+} from "../core/template";
+---
+
+<Layout>
+  <section class="pt-16 bg-secondary">
+    <div class="grid grid-cols-1 gap-4 w-full py-16">
+      <div>
+        <h2
+          class="mb-8 text-2xl text-center lg:text-5xl tracking-tight font-extrabold text-primary"
+          data-aos="fade-in"
+          data-aos-delay="100"
+        >
+          NUESTRA HISTORIA
+        </h2>
+      </div>
+      <div>
+        <div class="bg-primary w-full">
+          <div class="px-4 py-8 mx-auto max-w-screen-xl lg:py-16 lg:px-6">
+            <div data-aos="fade-in" data-aos-delay="100">
+              <p
+                class="text-white text-lg md:text-xl leading-relaxed tracking-wide space-y-4 px-4 py-2"
+              >
+                Historia de nuestra inmobiliaria Desde sus inicios, nuestra
+                inmobiliaria ha estado comprometida con ayudar a las personas a
+                encontrar el hogar de sus sueños. Fundada hace más de una
+                década, comenzamos como una pequeña agencia local con el
+                propósito de conectar a compradores y vendedores de manera
+                efectiva y transparente. A lo largo de los años, hemos crecido
+                exponencialmente gracias a la confianza de nuestros clientes y
+                al esfuerzo continuo de nuestro equipo profesional. Nos hemos
+                adaptado a los cambios del mercado inmobiliario, incorporando
+                tecnologías innovadoras y mejorando constantemente nuestros
+                servicios para ofrecer soluciones modernas y eficaces. Hoy en
+                día, somos una referencia en el sector inmobiliario, reconocidos
+                por nuestra ética de trabajo y nuestro enfoque centrado en el
+                cliente. Con oficinas en varias ciudades y un equipo altamente
+                capacitado, continuamos cumpliendo nuestra misión de facilitar
+                el acceso a propiedades de calidad, ya sea para compra, venta o
+                alquiler. Nuestro compromiso sigue siendo el mismo: brindar un
+                servicio de excelencia y acompañar a cada cliente en uno de los
+                momentos más importantes de su vida: la elección de un nuevo
+                hogar.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <Testimonials />
+  <MissionVision title={null} data={mision_vision_about} item_center={3} />
+  <MissionVision
+    bg_color="bg-secondary"
+    title_color="text-primary"
+    data={values}
+    item_center={1}
+    title="Valores"
+  />
+</Layout>

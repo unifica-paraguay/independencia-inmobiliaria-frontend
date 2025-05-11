@@ -1,36 +1,5 @@
 ---
-const heroItems = [
-  {
-    src: "/img/Imativa_Casa_Carrasco_0013.webp",
-    title: "Casa Carrasco",
-    buttonText: "Ver más",
-  },
-  {
-    src: "/img/casa_2.webp",
-    title: "Proyecto X",
-    buttonText: "Explorar",
-  },
-  {
-    src: "/img/casa_3.jpg",
-    title: "Proyecto Y",
-    buttonText: "Detalles",
-  },
-  {
-    src: "/img/Diseno-de-casas-sencillas.webp",
-    title: "Proyecto Y",
-    buttonText: "Detalles",
-  },
-  {
-    src: "/img/Imativa_Casa_Carrasco_0013.webp",
-    title: "Proyecto Y",
-    buttonText: "Detalles",
-  },
-  {
-    src: "/img/Imativa_Casa_Carrasco_0013.webp",
-    title: "Proyecto Y",
-    buttonText: "Detalles",
-  },
-];
+import { hero_items } from "../core/template";
 ---
 
 <section
@@ -38,7 +7,7 @@ const heroItems = [
   id="hero-section"
 >
   {
-    heroItems.map((item, index) => (
+    hero_items.map((item, index) => (
       <div
         class="hero-item w-full md:w-0 md:flex-grow h-[200px] md:h-auto relative overflow-hidden opacity-100 md:opacity-80 transition-all duration-500 ease-in-out md:hover:w-[600px] md:hover:opacity-100 md:hover:contrast-[1.2] group"
         data-index={index}
@@ -51,10 +20,11 @@ const heroItems = [
         <div class="relative z-10 flex flex-col justify-center items-center h-full p-4 bg-black/40 text-white gap-3">
           <h2 class="text-3xl font-extrabold">{item.title}</h2>
           <h2 class="text-5xl font-extrabold text-outline">0{index + 1}</h2>
-
-          <button class="mt-2 px-4 py-1 cursor-pointer hover:text-black hover:bg-gray-200 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity border-1 text-white border-white rounded-none duration-500">
-            {item.buttonText}
-          </button>
+          <a href={`/properties/${item.link}`}>
+            <button class="mt-2 px-4 py-1 cursor-pointer hover:text-black hover:bg-gray-200 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity border-1 text-white border-white rounded-none duration-500">
+              {item.buttonText}
+            </button>
+          </a>
         </div>
       </div>
     ))

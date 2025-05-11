@@ -1,44 +1,31 @@
 ---
-import Peoples from "../assets/peoples.svg";
-import Winner from "../assets/wiiner.svg";
-import Eti from "../assets/etica.svg";
-
-const data = [
-  {
-    Icon: Peoples,
-    title: "PROFESIONALISMO",
-    description:
-      " Contamos con profesionales capacitados y especializados, capaces de dar respuestas integrales y soluciones eficientes e innovadoras.",
-  },
-  {
-    Icon: Winner,
-    title: "COMPROMISO",
-    description:
-      "Comprometidos a brindar los mejores resultados en cuanto a calidad y diseño, así como también honramos el compromiso con el bienestar de los clientes y colaboradores.",
-  },
-  {
-    Icon: Eti,
-    title: "ÉTICA",
-    description:
-      "Actuamos de manera justa y responsable en todas las decisiones y acciones de la empresa para un mejor relacionamiento con nuestros clientes y con nuestra sociedad.",
-  },
-];
+const {
+  data,
+  item_center,
+  bg_color = "bg-primary",
+  title = "¿POR QUÉ INDEPENDENCIA?",
+  title_color = "text-white",
+} = Astro.props;
 ---
 
 <section
   id={"about"}
-  class="bg-primary py-16 h-screen flex flex-col items-center justify-center"
+  class={`${bg_color} py-16 ${!title ? "h-[40rem]" : "h-screen"} flex flex-col items-center justify-center`}
 >
   <div class="py-8 px-4 mx-auto max-w-screen-xl lg:py-16 lg:px-6">
-    <div class="mx-auto text-center mb-8 lg:mb-16">
-      <h2
-        class="mb-4 text-2xl lg:text-5xl tracking-tight font-extrabold text-white"
-        data-aos="fade-in"
-        data-aos-delay="100"
-      >
-        ¿POR QUÉ INDEPENDENCIA?
-      </h2>
-    </div>
+    {
+      title && (
+        <div class="mx-auto text-center mb-8 lg:mb-16">
+          <h2
+            class={`mb-4 text-2xl lg:text-5xl tracking-tight font-extrabold ${title_color}`}
+            data-aos="fade-in"
+            data-aos-delay="100"
+          >
+            {title}
+          </h2>
+        </div>
+      )
+    }
     <div
       class="flex flex-col lg:flex-row items-center justify-center gap-16"
       data-aos="fade-in"
@@ -46,7 +33,7 @@ const data = [
     >
       {
         data.map(({ Icon, title, description }, idex) => {
-          const isCenter = idex === 1;
+          const isCenter = idex === item_center;
           return (
             <div
               class={`flex flex-col text-gray-700 bg-white shadow-md bg-clip-border gap-8 rounded-xl py-12 
