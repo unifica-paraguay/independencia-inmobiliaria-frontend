@@ -10,7 +10,7 @@ const {
 
 <section
   id={"about"}
-  class={`${bg_color} py-16 ${!title ? "h-[40rem]" : "h-screen"} flex flex-col items-center justify-center`}
+  class={`${bg_color} py-16 h-full  ${!title ? "lg:h-[40rem]" : "lg:h-screen"} flex flex-col items-center justify-center`}
 >
   <div class="py-8 px-4 mx-auto max-w-screen-xl lg:py-16 lg:px-6">
     {
@@ -32,7 +32,7 @@ const {
       data-aos-delay="100"
     >
       {
-        data.map(({ Icon, title, description }, idex) => {
+        data.map(({ Icon, title, description }: any, idex: number) => {
           const isCenter = idex === item_center;
           return (
             <div
