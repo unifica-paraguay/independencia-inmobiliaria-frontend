@@ -1,0 +1,99 @@
+---
+const { data } = Astro.props;
+---
+
+<!-- Carousel Component -->
+<div class="swiper">
+  <!-- Wrapper -->
+  <div class="swiper-wrapper">
+    {
+      data.map((img: { src: string; title: string }) => (
+        <div class="swiper-slide">
+          <img src={img.src} alt={img.title} />
+        </div>
+      ))
+    }
+  </div>
+  <!-- Pagination -->
+  <div class="swiper-pagination"></div>
+
+  <!-- Custom Navigation buttons -->
+  <div class="custom-button swiper-button-prev">
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      class="lucide lucide-chevron-left-icon lucide-chevron-left"
+      ><path d="m15 18-6-6 6-6"></path></svg
+    >
+  </div>
+  <div class="custom-button swiper-button-next">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
+      <path d="M8.59 16.59L10 18l6-6-6-6-1.41 1.41L13.17 12z"></path>
+    </svg>
+  </div>
+</div>
+
+<style>
+  .swiper {
+    width: 100%;
+    height: 100%;
+  }
+
+  .swiper-slide {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5rem;
+    background: #ddd;
+  }
+
+  .custom-button {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    padding: 0.5rem;
+    color: white;
+    cursor: pointer;
+    z-index: 10;
+  }
+
+  .swiper-button-prev {
+    left: 10px;
+  }
+
+  .swiper-button-next {
+    right: 10px;
+  }
+
+  .icon {
+    width: 24px;
+    height: 24px;
+  }
+</style>
+
+<script type="module">
+  import Swiper from "https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.mjs";
+
+  new Swiper(".swiper", {
+    loop: true,
+    autoplay: {
+      delay: 2000,
+      disableOnInteraction: false,
+    },
+    pagination: {
+      el: ".swiper-pagination",
+      clickable: true,
+    },
+    navigation: {
+      nextEl: ".swiper-button-next",
+      prevEl: ".swiper-button-prev",
+    },
+  });
+</script>

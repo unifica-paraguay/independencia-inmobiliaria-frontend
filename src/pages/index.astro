@@ -1,22 +1,19 @@
 ---
 import SectionHero from "../layouts/sectionHero.astro";
 import Layout from "../layouts/Layout.astro";
-import NavbarSection from "../layouts/navbarSection.astro";
 import BunisseInfo from "../layouts/StatsSection.astro";
 import MissionVision from "../layouts/MissionVision.astro";
 import Testimonials from "../layouts/Testimonials.astro";
 import OurLocation from "../layouts/OurLocation.astro";
 import ContactUs from "../layouts/ContactUs.astro";
-import Footer from "../layouts/Footer.astro";
+import { mision_vision_home } from "../core/template";
 ---
 
 <Layout>
-  <NavbarSection />
   <SectionHero />
   <BunisseInfo />
-  <MissionVision />
+  <MissionVision data={mision_vision_home} item_center={1} />
   <Testimonials />
   <OurLocation />
   <ContactUs />
-  <Footer />
 </Layout>
