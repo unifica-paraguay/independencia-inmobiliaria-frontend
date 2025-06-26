@@ -16,23 +16,23 @@ export const template_property = {
   giulianova: {
     carouse: [
       {
-        src: "/img/GIULIANOVA/1.jpg",
+        src: "/img/GIULIANOVA/1.webp",
         title: "Giulianova",
       },
       {
-        src: "/img/GIULIANOVA/2.jpg",
+        src: "/img/GIULIANOVA/2.webp",
         title: "Giulianova 2",
       },
       {
-        src: "/img/GIULIANOVA/3.jpg",
+        src: "/img/GIULIANOVA/3.webp",
         title: "Giulianova 3",
       },
       {
-        src: "/img/GIULIANOVA/4.jpg",
+        src: "/img/GIULIANOVA/4.webp",
         title: "Giulianova 4",
       },
       {
-        src: "/img/GIULIANOVA/5.jpg",
+        src: "/img/GIULIANOVA/5.webp",
         title: "Giulianova 5",
       },
     ],
@@ -124,7 +124,7 @@ export const template_property = {
         title: "LAS HORTENSIAS I 4",
       },
       {
-        src: "/img/LAS HORTENSIAS I/5.jpg",
+        src: "/img/LAS HORTENSIAS I/5.png",
         title: "LAS HORTENSIAS I 5",
       },
       {
@@ -175,19 +175,19 @@ export const template_property = {
 
 export const hero_items = [
   {
-    src: "/img/GIULIANOVA/1.jpg",
+    src: "/img/GIULIANOVA/1.webp",
     title: "Giulianova",
     buttonText: "Ver más",
     link: "giulianova",
   },
   {
-    src: "/img/CASAGRANDE/4.png",
+    src: "/img/CASAGRANDE/4.webp",
     title: "Casagrande",
     buttonText: "Explorar",
     link: "casa_grande",
   },
   {
-    src: "/img/LAS HORTENSIAS I/1.jpg",
+    src: "/img/LAS HORTENSIAS I/1.webp",
     title: "Las Hortensias I",
     buttonText: "Detalles",
     link: "las_hortensias_1",
