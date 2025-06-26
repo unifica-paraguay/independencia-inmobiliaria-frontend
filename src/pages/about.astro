@@ -14,50 +14,57 @@ import { mision_vision_about, values } from "../core/template";
           data-aos="fade-in"
           data-aos-delay="100"
         >
-          NUESTRA HISTORIA
+          HISTORIA DE INDEPENDENCIA
         </h2>
       </div>
       <div>
         <div class="bg-primary w-full">
           <div class="px-4 py-8 mx-auto max-w-screen-xl lg:py-16 lg:px-6">
             <div data-aos="fade-in" data-aos-delay="100">
-              <p
+              <h2
+                class="text-white text-lg md:text-2xl font-bold leading-relaxed tracking-wide space-y-4 px-4 py-2"
+              >
+                Construyendo hogares con identidad propia
+              </h2>
+              <div
                 class="text-white text-lg md:text-xl leading-relaxed tracking-wide space-y-4 px-4 py-2"
               >
-                Historia de nuestra inmobiliaria Desde sus inicios, nuestra
-                inmobiliaria ha estado comprometida con ayudar a las personas a
-                encontrar el hogar de sus sueños. Fundada hace más de una
-                década, comenzamos como una pequeña agencia local con el
-                propósito de conectar a compradores y vendedores de manera
-                efectiva y transparente. A lo largo de los años, hemos crecido
-                exponencialmente gracias a la confianza de nuestros clientes y
-                al esfuerzo continuo de nuestro equipo profesional. Nos hemos
-                adaptado a los cambios del mercado inmobiliario, incorporando
-                tecnologías innovadoras y mejorando constantemente nuestros
-                servicios para ofrecer soluciones modernas y eficaces. Hoy en
-                día, somos una referencia en el sector inmobiliario, reconocidos
-                por nuestra ética de trabajo y nuestro enfoque centrado en el
-                cliente. Con oficinas en varias ciudades y un equipo altamente
-                capacitado, continuamos cumpliendo nuestra misión de facilitar
-                el acceso a propiedades de calidad, ya sea para compra, venta o
-                alquiler. Nuestro compromiso sigue siendo el mismo: brindar un
-                servicio de excelencia y acompañar a cada cliente en uno de los
-                momentos más importantes de su vida: la elección de un nuevo
-                hogar.
-              </p>
+                <p>
+                  <b>Independencia nació con una idea clara:</b> desarrollar viviendas
+                  de calidad, con diseño funcional, ubicaciones estratégicas y detalles
+                  que marcan la diferencia.
+                </p>
+                <p>
+                  Desde nuestros inicios, apostamos por un enfoque integral, en
+                  el que cada proyecto combina arquitectura, confort,
+                  funcionalidad y valor agregado para nuestros clientes. A lo
+                  largo de estos años, fuimos creciendo junto a las familias que
+                  confiaron en nosotros.
+                </p>
+                <p>
+                  Construimos y entregamos varios conjuntos residenciales que
+                  hoy son parte del paisaje urbano y de historias de vida
+                  reales. En Independencia creemos que construir no es solo
+                  levantar paredes: es entender a las personas, sus necesidades
+                  y su estilo de vida. Por eso trabajamos con un equipo de
+                  profesionales comprometidos, colaboradores que comparten
+                  nuestra misión y una visión a largo plazo que nos impulsa a
+                  seguir innovando.
+                </p>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </div>
+    <Testimonials />
+    <MissionVision title={null} data={mision_vision_about} item_center={3} />
+    <MissionVision
+      bg_color="bg-secondary"
+      title_color="text-primary"
+      data={values}
+      item_center={1}
+      title="Valores"
+    />
   </section>
-  <Testimonials />
-  <MissionVision title={null} data={mision_vision_about} item_center={3} />
-  <MissionVision
-    bg_color="bg-secondary"
-    title_color="text-primary"
-    data={values}
-    item_center={1}
-    title="Valores"
-  />
 </Layout>
