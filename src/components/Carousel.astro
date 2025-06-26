@@ -9,7 +9,11 @@ const { data } = Astro.props;
     {
       data.map((img: { src: string; title: string }) => (
         <div class="swiper-slide">
-          <img src={img.src} alt={img.title} />
+          <img
+            src={img.src}
+            alt={img.title}
+            class="h-full w-full  object-cover"
+          />
         </div>
       ))
     }
