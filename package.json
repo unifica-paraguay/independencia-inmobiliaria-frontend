@@ -13,7 +13,7 @@
     "@tailwindcss/vite": "^4.1.4",
     "@types/aos": "^3.0.7",
     "aos": "^2.3.4",
-    "astro": "^5.7.4",
+    "astro": "^6.1.6",
     "tailwindcss": "^4.1.4"
   },
   "devDependencies": {
