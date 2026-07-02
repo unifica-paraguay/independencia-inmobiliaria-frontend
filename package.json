@@ -19,6 +19,6 @@
   "devDependencies": {
     "@types/glidejs__glide": "^3.6.6",
     "i": "^0.3.7",
-    "npm": "^11.3.0"
+    "npm": "^11.18.0"
   }
 }
